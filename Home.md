@@ -10,7 +10,7 @@ Email.Net is composed of three blocks:
 * **EmailService**: is the email service that you will be using to send the message.
 * **EDP**: the Email Delivery Provider is the underlying mechanism used to send the email messages, which could be SMTP, MailKit, Socketlabs, etc.
 
-the first thing we do is configure and set up the Email Service and Edps we will be using, and then we compose the message and send it using the Email Service.
+the first thing we do is configure and set up the Email Service and Edps, then we compose the message and send it using the Email Service.
 
 ```csharp
 // get the email service
@@ -36,4 +36,7 @@ var message = Message.Compose()
 // send the message
 var result = emailService.Send(message);
 ```
+now we have a general idea of how Email.Net works, let dive into each component and how we can interact with it.
+
+
 
