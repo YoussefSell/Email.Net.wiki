@@ -1,1 +1,130 @@
-the Email.Net message
+the content of your email is described as a `Message` object, this object contains the following  data:
+
+- **From:** the email address to be used as the sender.
+- **To:** the email addresses to be used as the recipients.
+- **ReplayTo:** the reply-to email addresses.
+- **Bcc:** the blind carbon copy email addresses.
+- **Cc:** the carbon copy email addresses.
+- **Subject:** the email subject.
+- **Charset:** the optional character set for your message.
+- **PlainTextContent:** the email plain text content.
+- **HtmlContent:** the email HTML content.
+- **Attachments:** the list of attachments.
+- **Priority:** the priority of this email message.
+- **Headers:** custom headers to be sent with this email message.
+- **EdpData:** custom data to be passed to the EDP used for sending the email.
+
+#### how can we compose a message?
+
+a message is composed using a factory class called `MessageComposer`, you get an instance of the factory using the `.Compose()` method on the `Message` class
+
+```csharp
+var messageComposer = Message.Compose();
+```
+
+here is an example using the fluent syntax to compose a message:
+
+```csharp
+var message = Message.Compose()
+    .To("to@email.net")
+    .WithSubject("test email")
+    .WithPlainTextContent("this is a test email")
+    .WithHtmlContent("<p>this is a test email</p>")
+    .WithHighPriority()
+    .Build();
+```
+
+you must call `Build()` at the end to get the `Message` instance.  
+now let have a look at the methods that we can use on the `MessageComposer` factory to compose your message.
+
+#### `MessageComposer` methods
+
+##### `From()`:
+use `From()` to add a sender.  
+there are two overloads to this method, 
+
+- `From(string emailAddress, string displayName = "")`: this one allows you to add a sender email with an email address & optional display name.
+- `From(MailAddress mailAddress)`: if you already have a `System.Net.Mail.MailAddress` object you can pass that as the sender.
+
+```csharp
+// add a sender
+messageComposer.From("sender@email.net");
+
+// add a sender with a display name
+messageComposer.From("sender@email.net", "sender name");
+
+// add a sender using MailAddress object the with a display name, (the sender display name is optional)
+var sender = System.Net.Mail.MailAddress("sender@email.net", "sender name");
+messageComposer.From(sender);
+```
+
+##### `To()`:
+use `To()` to add one or more recipients.  
+there are two overloads to this method, 
+
+- `To(string emailAddress, string displayName = "", char delimiter = ';')`: this overload allows you to add one or more recipients, if you add one recipient you can add a display name, but if you add multiple emails the display name is ignored, the delimiter allows you to specify the delimiter used to split the emails by default is set to ';'.
+- `To(params MailAddress[] mailAddress)`: add one or multiple recipients from an array of `System.Net.Mail.MailAddress` objects.
+
+```csharp
+// add one recipient
+messageComposer.To("recipient@email.net");
+
+// add one recipient with a display name
+messageComposer.To("recipient@email.net", "recipient name");
+
+// add multiple recipient with default delimiter
+messageComposer.To("recipient1@email.net; recipient2@email.net; recipient3@email.net");
+
+// add multiple recipient with custom delimiter
+messageComposer.To("recipient1@email.net, recipient2@email.net, recipient3@email.net", delimiter: ',');
+
+// add one recipient using MailAddress object the with a display name, (the sender display name is optional)
+var recipient = System.Net.Mail.MailAddress("recipient@email.net", "recipient name");
+messageComposer.To(recipient);
+
+// add multiple recipients using MailAddress object with a display name
+var recipients = new[] {
+    System.Net.Mail.MailAddress("recipient1@email.net", "recipient1 name"),
+    System.Net.Mail.MailAddress("recipient2@email.net", "recipient2 name"),
+    System.Net.Mail.MailAddress("recipient3@email.net", "recipient3 name"),
+};
+messageComposer.To(recipients);
+```
+
+##### `ReplyTo()`:
+use `ReplyTo()` to add one or more ReplyTo emails.  
+there are two overloads to this method, 
+
+- `ReplyTo(string emailAddress, string displayName = "", char delimiter = ';')`: this overload allows you to add one or more ReplyTo emails if you add one ReplyTo you can add a display name, but if you add multiple emails the display name is ignored, the delimiter allows you to specify the delimiter used to split the emails by default is set to ';'.
+- `ReplyTo(params MailAddress[] mailAddress)`: add one or multiple ReplyTo from an array of `System.Net.Mail.MailAddress` objects.
+
+```csharp
+// add one replyTo
+messageComposer.ReplyTo("replyTo@email.net");
+
+// add one replyTo with a display name
+messageComposer.ReplyTo("replyTo@email.net", "replyTo name");
+
+// add multiple replyTo with default delimiter
+messageComposer.ReplyTo("replyTo1@email.net; replyTo2@email.net; replyTo3@email.net");
+
+// add multiple replyTo with custom delimiter
+messageComposer.ReplyTo("replyTo1@email.net, replyTo2@email.net, replyTo3@email.net", delimiter: ',');
+
+// add one replyTo using MailAddress object the with a display name, (the sender display name is optional)
+var replyTo = System.Net.Mail.MailAddress("replyTo@email.net", "replyTo name");
+messageComposer.ReplyTo(replyTo);
+
+// add multiple replyTo using MailAddress object with a display name
+var replyTos = new[] {
+    System.Net.Mail.MailAddress("replyTo1@email.net", "replyTo1 name"),
+    System.Net.Mail.MailAddress("replyTo2@email.net", "replyTo2 name"),
+    System.Net.Mail.MailAddress("replyTo3@email.net", "replyTo3 name"),
+};
+messageComposer.ReplyTo(replyTos);
+```
+
+##### `WithBcc()` & `WithCc()`:
+use `WithBcc()` and `WithCc()` to add blind carbon copy and carbon copy emails.  
+
+if you noticed `ReplyTo()` has the same overloads as `To()`, now the same is applied to both `WithBcc()` and `WithCc()`, they have the same overloads and signature and everything that applies to `ReplyTo()` and `To()` is the same for `WithBcc()` and `WithCc()`.
