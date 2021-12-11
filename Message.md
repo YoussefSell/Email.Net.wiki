@@ -35,7 +35,7 @@ var message = Message.Compose()
 ```
 
 you must call `Build()` at the end to get the `Message` instance.  
-now let have a look at the methods that we can use on the `MessageComposer` factory to compose your message.
+now let have a look at the methods that we can use on the `MessageComposer` factory to compose a message.
 
 #### `MessageComposer` methods
 
