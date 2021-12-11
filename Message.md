@@ -14,7 +14,7 @@ the content of your email is described as a `Message` object, this object contai
 - **Headers:** custom headers to be sent with this email message.
 - **EdpData:** custom data to be passed to the EDP used for sending the email.
 
-#### how can we compose a message?
+#### how to compose a message?
 
 a message is composed using a factory class called `MessageComposer`, you get an instance of the factory using the `.Compose()` method on the `Message` class
 
