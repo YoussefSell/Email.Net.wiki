@@ -58,6 +58,24 @@ finally `Create()` will simply create an instance of the `EmailService`.
 you only need to create the email service once and reuse it in your app.  
 now we have an instance of the `EmailService` let see what we can do with it.
 
+#### Dependency injection:
+to register Email.NET with DI we need to use [**Email.Net.DependencyInjection**](https://www.nuget.org/packages/Email.NET.DependencyInjection/) package, this package contains an extension method on the `IServiceCollection` interface that register the `EmailService` as a Scoped service.
+
+once you have the package downloaded you can register Email.Net like so:
+
+```csharp
+// add Email.Net configuration
+services.AddEmailNet(options =>
+{
+    options.PauseSending = false;
+    options.DefaultFrom = new MailAddress("from@email.net");
+    options.DefaultEmailDeliveryProvider = SmtpEmailDeliveryProvider.Name;
+})
+.UseSmtp(options => options.UseGmailSmtp("your-email@gmail.com", "password"));
+```
+
+then you can inject the Email Service in your classes, constructors, using `IEmailService`
+
 #### EmailServiceMethods:
 
 the emails service expose two function `Send()` and `SendAsync()` with multiple overloads, and both return `EmailSendingResult`.
