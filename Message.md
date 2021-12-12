@@ -78,7 +78,7 @@ messageComposer.To("recipient1@email.net; recipient2@email.net; recipient3@email
 // add multiple recipient with custom delimiter
 messageComposer.To("recipient1@email.net, recipient2@email.net, recipient3@email.net", delimiter: ',');
 
-// add one recipient using MailAddress object the with a display name, (the sender display name is optional)
+// add one recipient using MailAddress object with a display name, (the sender display name is optional)
 var recipient = System.Net.Mail.MailAddress("recipient@email.net", "recipient name");
 messageComposer.To(recipient);
 
@@ -111,7 +111,7 @@ messageComposer.ReplyTo("replyTo1@email.net; replyTo2@email.net; replyTo3@email.
 // add multiple replyTo with custom delimiter
 messageComposer.ReplyTo("replyTo1@email.net, replyTo2@email.net, replyTo3@email.net", delimiter: ',');
 
-// add one replyTo using MailAddress object the with a display name, (the sender display name is optional)
+// add one replyTo using MailAddress object with a display name, (the sender display name is optional)
 var replyTo = System.Net.Mail.MailAddress("replyTo@email.net", "replyTo name");
 messageComposer.ReplyTo(replyTo);
 
@@ -127,4 +127,89 @@ messageComposer.ReplyTo(replyTos);
 ##### `WithBcc()` & `WithCc()`:
 use `WithBcc()` and `WithCc()` to add blind carbon copy and carbon copy emails.  
 
-if you noticed `ReplyTo()` has the same overloads as `To()`, now the same is applied to both `WithBcc()` and `WithCc()`, they have the same overloads and signature and everything that applies to `ReplyTo()` and `To()` is the same for `WithBcc()` and `WithCc()`.
+if you noticed `ReplyTo()` has the same overloads as `To()`, now the same is applied for both `WithBcc()` and `WithCc()`, they have the same overloads and signature, and everything that applies to `ReplyTo()` and `To()` is the same for `WithBcc()` and `WithCc()`.
+
+##### `WithHeader()`:
+`WithHeader()` is used to attach custom key-value headers to the email message.  
+there are two overloads to this method, 
+
+- `WithHeader(string key, string value)`: add one key-value header.
+- `WithHeaders(IEnumerable<KeyValuePair<string, string>> headers)`: add multiple key-value headers.
+
+```csharp
+// add one header
+messageComposer.WithHeader("key", "value");
+
+// add multiple headers 
+var headers = new new Dictionary<string, string>()
+{
+    { "key1", "value1" },
+    { "key2", "value2" },
+    { "key3", "value3" },
+};
+messageComposer.WithHeaders(headers);
+```
+
+##### `WithHighPriority()`, `WithLowPriority()` and `WithNormalPriority()`:
+you can use this function to set the priority of the emails.  
+
+##### `IncludeAttachment()`:
+you can use this method to include attachments to the email message, this function accepts a list of the attachments.
+
+- `IncludeAttachment(params Email.NET.Attachment[] attachments)`: add one or more attachment.
+
+we should note that the `Email.NET.Attachment` is an abstract type, and the types you should use are:
+
+- `ByteArrayAttachment(string fileName, byte[] file)`: to define an attachment from a byte[].
+- `Base64Attachement(string fileName, string base64)`: to define an attachment from a base64 string.
+- `FilePathAttachment(string filePath)`: to define an attachment from a file path.
+
+```csharp
+// add a byte array file
+byte[] byteArrayFileData = GetByteArrayFileData();
+messageComposer.IncludeAttachment(new ByteArrayAttachment("file_name.txt", byteArrayFileData));
+
+// add a base64 file
+string base64FileData = GetBase64FileData();
+messageComposer.IncludeAttachment(new Base64Attachement("file_name.txt", base64FileData));
+
+// add a file
+messageComposer.IncludeAttachment(new FilePathAttachment(@"C:\file_name.txt"));
+
+// add multiple files
+messageComposer.IncludeAttachment(new Email.NET.Attachment[]
+{
+    new FilePathAttachment(@"C:\file_name.txt"),
+    new Base64Attachement("file_name.txt", base64FileData),
+    new ByteArrayAttachment("file_name.txt", byteArrayFileData),
+});
+```
+
+##### `PassEdpData()`:
+this method is used to pass custom data to the underlying EDP that is used to send the emails.  
+
+- `PassEdpData(string key, object value)`: add one edp data.
+- `PassEdpData(params Email.NET.EDP.EdpData[] data)`: add multiple edp data.
+
+```csharp
+// add one EDP data from a key value
+messageComposer.PassEdpData("server_id", 12554);
+
+// add one EDP data from a EdpData object
+messageComposer.PassEdpData(new EdpData("server_id", 12554));
+
+// add multiple EDP data
+messageComposer.PassEdpData(new []
+{
+    new EdpData("server_id", 12554),
+    new EdpData("api_key", "KEY_DLMSO54S55236SAFCDVK"),
+});
+```
+
+##### `Build()`:
+after finishing composing your email you call `Build()` to build the message instance.
+
+```csharp
+// build the message instance
+Message message = messageComposer.Build();
+```
