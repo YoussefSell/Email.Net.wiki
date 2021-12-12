@@ -9,7 +9,7 @@ we have also other EDPs that you can use, but they exist in separate packages:
 - **[Email.Net.Mailgun](https://www.nuget.org/packages/Email.Net.Mailgun/):** to send emails using Mailgun.
 - **[Email.Net.AmazonSES](https://www.nuget.org/packages/Email.Net.AmazonSES/):** to send emails using AmazonSES.
 
-##### SmtpEmailDeliveryProvider
+#### SmtpEmailDeliveryProvider
 SMTP EDP is the default one that you will get when installing Email.Net, you can use it to send email through SMTP you simply need to provide the server info and the credentials, and you are ready to go.
 
 ```csharp
@@ -27,3 +27,13 @@ var emailService = EmailServiceFactory.Instance
     })
     .Create();
 ```
+
+#### Creating Custom EDP
+all EDPs must implement IEmailDeliveryProvider, this interface requires you to implement the following:
+
+- `Name`: a unique name for the EDP, for example, SmtpEmailDeliveryProvider has the name "smtp_edp", Socketlabs has "socketlabs_edp" etc.
+- `Send(Message message)` & `SendSync(Message message)`: the logic for sending the email message.
+
+
+
+
