@@ -205,6 +205,7 @@ messageComposer.PassEdpData(new []
     new EdpData("api_key", "KEY_DLMSO54S55236SAFCDVK"),
 });
 ```
+instead of passing the data as key-value, each EDP will have extension methods that allow you to pass custom configuration, so make sure to check each EDP if they have any custom data that you can use to customize the execution behavior of the EDP.
 
 ##### `Build()`:
 after finishing composing your email you call `Build()` to build the message instance.
