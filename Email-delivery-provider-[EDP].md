@@ -1,7 +1,6 @@
 EDPs are the core engine of Email.Net, they are actually what is used to send the emails under the hood, they contain the actual logic of sending the email messages. you can use pre-defined EDPs or just provide your custom implementation.
 
-when you install Email.NET you get an EDP by default which is `SmtpEmailDeliveryProvider` that you can use to send emails using SMTP.  
-we have also other EDPs that you can use, but they exist in separate packages:
+when you install Email.NET you get an EDP by default which is `SmtpEmailDeliveryProvider` that you can use to send emails using SMTP, we have also other EDPs that you can use, but they exist in separate packages:
 
 - **[Email.Net.Socketlabs](https://www.nuget.org/packages/Email.Net.Socketlabs/):** to send emails using Socketlabs.
 - **[Email.Net.SendGrid](https://www.nuget.org/packages/Email.Net.SendGrid/):** to send emails using SendGrid.
@@ -13,8 +12,8 @@ we have also other EDPs that you can use, but they exist in separate packages:
 SMTP EDP is the default one that you will get when installing Email.Net, you can use it to send email through SMTP you simply need to provide the server info and the credentials, and you are ready to go.
 
 ```csharp
-var emailService = EmailServiceFactory.Instance
-    .UseOptions(options => options.DefaultEmailDeliveryProvider = SmtpEmailDeliveryProvider.Name)
+// register SMTP EDP with EmailServiceFactory
+EmailServiceFactory.Instance
     .UseSmtp(options => {
        option.SmtpOptions = new SmtpOptions
        {
@@ -26,6 +25,62 @@ var emailService = EmailServiceFactory.Instance
        }
     })
     .Create();
+
+// register SMTP EDP with Dependency Injection (you must install Email.NET.DependencyInjection package)
+services.AddEmailNet(options => options.DefaultEmailDeliveryProvider = SmtpEmailDeliveryProvider.Name)
+    .UseSmtp(options => {
+       option.SmtpOptions = new SmtpOptions
+       {
+            Port = 587,
+            EnableSsl = true,
+            Host = "smtp.gmail.com",
+            UseDefaultCredentials = false,
+            Credentials = new NetworkCredential("your@gmail.com", "password"),
+       }
+    });
+```
+Note: there are pre-defined SMTP configurations that you can use for a quick setup
+
+- `UseGmailSmtp()`: set the SMTP options to use Gmail SMTP server for sending the emails.
+- `UseOutlookSmtp()`: set the SMTP options to use Outlook SMTP server for sending the emails.
+
+```csharp
+// get the email service
+EmailServiceFactory.Instance
+    // use Gmail SMTP
+    .UseSmtp(options => options.UseGmailSmtp("your-email@gmail.com", "password"))
+    // or to use Outlook SMTP
+    .UseSmtp(options => options.UseOutlookSmtp("your-email@outlook.com", "password"))
+    .Create();
+```
+
+##### Custom EDP data:
+what if you want to send the emails using different SMTP options without changing the default configuration, for example using your customer SMTP configuration, you can achieve that using EDP data in the `Message` object, by using the [PassEdpData](https://github.com/YoussefSell/Email.Net/wiki/Message#passedpdata) method.
+
+```csharp
+// get the email service
+var emailService = EmailServiceFactory.Instance
+    .UseOptions(options => options.DefaultEmailDeliveryProvider = SmtpEmailDeliveryProvider.Name)
+    .UseSmtp(options => options.UseGmailSmtp("your-email@gmail.com", "password"))
+    .Create();
+
+// create the message
+var message = Message.Compose()
+    .To("to@email.net")
+    .WithSubject("test email")
+    .WithHtmlContent("<p>this is a test email</p>")
+    .UseCustomSmtpOptions(new SmtpOptions
+    {
+        Port = 25,
+        EnableSsl = true,
+        Host = "client.smtp.server.com",
+        UseDefaultCredentials = false,
+        Credentials = new NetworkCredential("username", "password"),
+     })
+    .Build();
+
+// send the message
+var result = emailService.Send(message);
 ```
 
 #### Creating Custom EDP
