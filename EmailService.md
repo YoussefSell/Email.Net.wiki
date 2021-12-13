@@ -8,7 +8,7 @@ the email service is given to you as an interface `IEmailService` with multiple 
 before talking about how we can get an instance of the email service we should talk about the dependencies the Email Service needs in order for it to work.
 if you looked the email service constructor you will see it required you to supply two inputs:
 
-- the EDPs list used for sending the emails.
+- the list of EDPs used for sending the emails.
 - an instance of `EmailServiceOptions`.
 
 #### EmailServiceOptions:
