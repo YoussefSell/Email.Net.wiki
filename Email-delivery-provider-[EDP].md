@@ -11,6 +11,9 @@ when you install Email.NET you get an EDP by default which is `SmtpEmailDelivery
 #### SmtpEmailDeliveryProvider
 SMTP EDP is the default one that you will get when installing Email.Net, you can use it to send email through SMTP you simply need to provide the server info and the credentials, and you are ready to go.
 
+##### Setup
+in order to use the SMTP EDP, you call the `UseSmtp()` method and pass the required options.
+
 ```csharp
 // register SMTP EDP with EmailServiceFactory
 EmailServiceFactory.Instance
@@ -54,7 +57,7 @@ EmailServiceFactory.Instance
     .Create();
 ```
 
-##### Custom EDP data:
+##### Custom EDP data
 what if you want to send the emails using different SMTP options without changing the default configuration, for example using your customer SMTP configuration, you can achieve that using EDP data in the `Message` object, by using the [PassEdpData](https://github.com/YoussefSell/Email.Net/wiki/Message#passedpdata) method.
 
 ```csharp
