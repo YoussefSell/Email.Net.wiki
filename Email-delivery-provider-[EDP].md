@@ -4,9 +4,9 @@ when you install Email.NET you get an EDP by default which is `SmtpEmailDelivery
 
 - **[Email.Net.Socketlabs](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.Socketlabs):** to send emails using Socketlabs.
 - **[Email.Net.SendGrid](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.SendGrid):** to send emails using SendGrid.
-- **[Email.Net.MailKit](https://www.nuget.org/packages/Email.Net.MailKit/):** to send emails using MailKit.
-- **[Email.Net.Mailgun](https://www.nuget.org/packages/Email.Net.Mailgun/):** to send emails using Mailgun.
-- **[Email.Net.AmazonSES](https://www.nuget.org/packages/Email.Net.AmazonSES/):** to send emails using AmazonSES.
+- **[Email.Net.MailKit](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.MailKit):** to send emails using MailKit.
+- **[Email.Net.Mailgun](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.Mailgun):** to send emails using Mailgun.
+- **[Email.Net.AmazonSES](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.AmazonSES):** to send emails using AmazonSES.
 
 #### SmtpEmailDeliveryProvider
 SMTP EDP is the default one that you will get when installing Email.Net, you can use it to send email through SMTP you simply need to provide the server info and the credentials, and you are ready to go.
