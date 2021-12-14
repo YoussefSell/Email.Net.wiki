@@ -87,11 +87,12 @@ var result = emailService.Send(message);
 ```
 
 #### Creating Custom EDP
-all EDPs must implement IEmailDeliveryProvider, this interface requires you to implement the following:
+creating your own EDP is pretty simple and straightforward, it is just a matter of creating a class that implements `IEmailDeliveryProvider` interface, which requires you to implement the following:
 
-- `Name`: a unique name for the EDP, for example, SmtpEmailDeliveryProvider has the name "smtp_edp", Socketlabs has "socketlabs_edp" etc.
+- `Name`: a unique name for the EDP, for example, SmtpEmailDeliveryProvider has the name "smtp_edp", Socketlabs has "socketlabs_edp" etc, with a naming convention of "{edp_name}_edp"
 - `Send(Message message)` & `SendSync(Message message)`: the logic for sending the email message.
 
+we have put together a template that you can use to create an EDP, all you have to do is to add the logic and name of your edp, you can also check existing EDPs code for reference.
 
 
 
