@@ -6,7 +6,7 @@ Email.Net is developed to serve as an abstraction layer over the email sending m
 
 ## How it works?
 Email.Net is composed of three blocks:
-* **Message**: simply is the email message you want to send.
+* **EmailMessage**: simply is the email message you want to send.
 * **EmailService**: is the email service that you will be using to send the message.
 * **EDP**: the Email Delivery Provider is the underlying mechanism used to send the email messages, which could be SMTP, MailKit, Socketlabs, etc.
 
@@ -25,7 +25,7 @@ var emailService = EmailServiceFactory.Instance
     .Create();
 
 // create the message
-var message = Message.Compose()
+var message = EmailMessage.Compose()
     .To("to@email.net")
     .WithSubject("test email")
     .WithPlainTextContent("this is a test email")
@@ -38,7 +38,7 @@ var result = emailService.Send(message);
 ```
 now we have a general idea of how Email.Net works, let dive into each component and learn how we can interact with it:
 
-* [learn more about the Message](https://github.com/YoussefSell/Email.Net/wiki/Message)
+* [learn more about the EmailMessage](https://github.com/YoussefSell/Email.Net/wiki/Message)
 * [learn more about the EmailService](https://github.com/YoussefSell/Email.Net/wiki/EmailService)
 * [learn more about the EDPs](https://github.com/YoussefSell/Email.Net/wiki/Email-delivery-provider-%5BEDP%5D)
 
