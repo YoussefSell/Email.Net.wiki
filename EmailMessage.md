@@ -1,4 +1,4 @@
-the content of your email is described as a `Message` object, this object contains the following  data:
+the content of your email is described as an `EmailMessage` object, this object contains the following  data:
 
 - **From:** the email address to be used as the sender.
 - **To:** the email addresses to be used as the recipients.
@@ -16,16 +16,16 @@ the content of your email is described as a `Message` object, this object contai
 
 #### how to compose a message?
 
-a message is composed using a factory class called `MessageComposer`, you get an instance of the factory using the `.Compose()` method on the `Message` class
+a message is composed using a factory class called `EmailMessageComposer`, you get an instance of the factory using the `.Compose()` method on the `Message` class
 
 ```csharp
-var messageComposer = Message.Compose();
+var messageComposer = EmailMessage.Compose();
 ```
 
 here is an example using the fluent syntax to compose a message:
 
 ```csharp
-var message = Message.Compose()
+var message = EmailMessage.Compose()
     .To("to@email.net")
     .WithSubject("test email")
     .WithPlainTextContent("this is a test email")
@@ -37,7 +37,7 @@ var message = Message.Compose()
 you must call `Build()` at the end to get the `Message` instance.  
 now let have a look at the methods that we can use on the `MessageComposer` factory to compose a message.
 
-#### `MessageComposer` methods
+#### `EmailMessageComposer` methods
 
 ##### `From()`:
 use `From()` to add a sender.  
