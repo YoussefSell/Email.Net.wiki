@@ -68,7 +68,7 @@ var emailService = EmailServiceFactory.Instance
     .Create();
 
 // create the message
-var message = Message.Compose()
+var message = EmailMessage.Compose()
     .To("to@email.net")
     .WithSubject("test email")
     .WithHtmlContent("<p>this is a test email</p>")
@@ -87,7 +87,7 @@ var result = emailService.Send(message);
 ```
 
 #### Creating Custom EDP
-creating your own EDP is pretty simple and straightforward, it is just a matter of creating a class that implements `IEmailDeliveryProvider` interface, which requires you to implement the following:
+creating your own EDP is pretty simple and straightforward, it is just a matter of creating a class that implements the `IEmailDeliveryProvider` interface, which requires you to implement the following:
 
 - `Name`: a unique name for the EDP, for example, SmtpEmailDeliveryProvider has the name "smtp_edp", Socketlabs has "socketlabs_edp" etc, with a naming convention of "{edp_name}_edp"
 - `Send(Message message)` & `SendSync(Message message)`: the logic for sending the email message.
