@@ -96,7 +96,7 @@ var emailService = EmailServiceFactory.Instance
     .Create();
 
 // create the message
-var message = Message.Compose()
+var message = EmailMessage.Compose()
     .To("to@email.net")
     .WithSubject("test email")
     .WithPlainTextContent("this is a test email")
@@ -157,7 +157,7 @@ var emailService = EmailServiceFactory.Instance
     .Create();
 
 // create the message
-var message = Message.Compose()
+var message = EmailMessage.Compose()
     .To("to@email.net")
     .WithSubject("test email")
     .WithPlainTextContent("this is a test email")
@@ -177,4 +177,4 @@ var result = await emailService.SendAsync(message, edp);
 if the message doesn't have a `From` (sender) we will use the value supplied in the EmailService options, we should note that if the "from" (sender) is not specified either on the EmailserviceOptions or Message, an exception of type `ArgumentException` because the sender email is required.
 
 #### EmailSendingResult:
-this class is what will report the sending result, there is an `IsSuccess` property that you can use to check if the sending has succeeded or not,  if the sending failed you can check `Errors` property to get more info on the cause of the failure.
+this class is what will report the sending result, there is an `IsSuccess` property that you can use to check if the sending has succeeded or not,  if the sending failed you can check the `Errors` property to get more info on the cause of the failure.
