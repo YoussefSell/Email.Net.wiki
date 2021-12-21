@@ -38,7 +38,7 @@ var result = emailService.Send(message);
 ```
 now we have a general idea of how Email.Net works, let dive into each component and learn how we can interact with it:
 
-* [learn more about the EmailMessage](https://github.com/YoussefSell/Email.Net/wiki/Message)
+* [learn more about the EmailMessage](https://github.com/YoussefSell/Email.Net/wiki/EmailMessage)
 * [learn more about the EmailService](https://github.com/YoussefSell/Email.Net/wiki/EmailService)
 * [learn more about the EDPs](https://github.com/YoussefSell/Email.Net/wiki/Email-delivery-provider-%5BEDP%5D)
 
