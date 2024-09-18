@@ -3,7 +3,7 @@ the content of your email is described as an `EmailMessage` object, this object 
 - **From:** the email address to be used as the sender.
 - **To:** the email addresses to be used as the recipients.
 - **ReplayTo:** the reply-to email addresses.
-- **Bcc:** the blind carbon copy email addresses.
+- **Bcc:** blind carbon copy email addresses.
 - **Cc:** the carbon copy email addresses.
 - **Subject:** the email subject.
 - **Charset:** the optional character set for your message.
@@ -11,8 +11,8 @@ the content of your email is described as an `EmailMessage` object, this object 
 - **HtmlContent:** the email HTML content.
 - **Attachments:** the list of attachments.
 - **Priority:** the priority of this email message.
-- **Headers:** custom headers to be sent with this email message.
-- **EdpData:** custom data to be passed to the EDP used for sending the email.
+- **Headers:** Custom headers to be sent with this email message.
+- **ChannelData:** Custom data to be passed to the channel used for sending the email.
 
 #### how to compose a message?
 
@@ -22,7 +22,7 @@ a message is composed using a factory class called `EmailMessageComposer`, you g
 var messageComposer = EmailMessage.Compose();
 ```
 
-here is an example using the fluent syntax to compose a message:
+here is an example of using the fluent syntax to compose a message:
 
 ```csharp
 var message = EmailMessage.Compose()
@@ -35,7 +35,7 @@ var message = EmailMessage.Compose()
 ```
 
 you must call `Build()` at the end to get the `Message` instance.  
-now let have a look at the methods that we can use on the `MessageComposer` factory to compose a message.
+now let's have a look at the methods that we can use on the `MessageComposer` factory to compose a message.
 
 #### `EmailMessageComposer` methods
 
@@ -185,32 +185,32 @@ messageComposer.IncludeAttachment(new Email.NET.Attachment[]
 });
 ```
 
-##### `PassEdpData()`:
-this method is used to pass custom data to the underlying EDP that is used to send the emails.  
+##### `PassChannelData()`:
+this method is used to pass custom data to the underlying channel that is used to send the emails.  
 
-- `PassEdpData(string key, object value)`: add one edp data.
-- `PassEdpData(params Email.NET.EDP.EdpData[] data)`: add multiple edp data.
+- `PassChannelData(string key, object value)`: add one channeldata.
+- `PassChannelData(params Email.NET.Channel.ChannelData[] data)`: add multiple channel data.
 
 ```csharp
-// add one EDP data from a key value
-messageComposer.PassEdpData("server_id", 12554);
+//Add one channel data from a key value
+messageComposer.PassChannelData("server_id", 12554);
 
-// add one EDP data from a EdpData object
-messageComposer.PassEdpData(new EdpData("server_id", 12554));
+//Add one channel data from a ChannelData object
+messageComposer.PassChannelData(new ChannelData("server_id", 12554));
 
-// add multiple EDP data
-messageComposer.PassEdpData(new []
+// add multiple channel data
+messageComposer.PassChannelData(new []
 {
-    new EdpData("server_id", 12554),
-    new EdpData("api_key", "KEY_DLMSO54S55236SAFCDVK"),
+    new ChannelData("server_id", 12554),
+    new ChannelData("api_key", "KEY_DLMSO54S55236SAFCDVK"),
 });
 ```
-instead of passing the data as key-value, each EDP will have extension methods that allow you to pass custom configuration, so make sure to check each EDP if they have any custom data that you can use to customize the execution behavior of the EDP.
+instead of passing the data as key-value, each channel will have extension methods that allow you to pass custom configuration, so make sure to check each channel if they have any custom data that you can use to customize the execution behavior of the channel.
 
 ##### `Build()`:
 after finishing composing your email you call `Build()` to build the message instance.
 
 ```csharp
-// build the message instance
+// Build the message instance
 Message message = messageComposer.Build();
 ```
