@@ -40,5 +40,5 @@ now we have a general idea of how Email.Net works, let's dive into each componen
 
 * [learn more about the EmailMessage](https://github.com/YoussefSell/Email.Net/wiki/EmailMessage)
 * [learn more about the EmailService](https://github.com/YoussefSell/Email.Net/wiki/EmailService)
-* [learn more about the Channels](https://github.com/YoussefSell/Email.Net/wiki/Email-delivery-provider-channel)
+* [learn more about the Channels](https://github.com/YoussefSell/Email.Net/wiki/Email-delivery-channel)
 
