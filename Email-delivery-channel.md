@@ -1,12 +1,12 @@
-EDPs are the core engine of Email.Net, they are actually what is used to send the emails under the hood, they contain the actual logic of sending the email messages. you can use pre-defined EDPs or just provide your custom implementation.
+EDPs are the core engine of Email.Net, they are actually what is used to send the emails under the hood, and they contain the actual logic of sending the email messages. you can use pre-defined EDPs or just provide your custom implementation.
 
-when you install Email.NET you get an EDP by default which is `SmtpEmailDeliveryProvider` that you can use to send emails using SMTP, we have also other EDPs that you can use, but they exist in separate packages:
+when you install Email.NET you get a channel by default which is `SmtpEmailDeliveryProvider` that you can use to send emails using SMTP, we have also other channels that you can use, but they exist in separate packages:
 
-- **[Email.Net.Socketlabs](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.Socketlabs):** to send emails using Socketlabs.
-- **[Email.Net.SendGrid](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.SendGrid):** to send emails using SendGrid.
-- **[Email.Net.MailKit](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.MailKit):** to send emails using MailKit.
-- **[Email.Net.Mailgun](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.Mailgun):** to send emails using Mailgun.
-- **[Email.Net.AmazonSES](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryProviders/Email.NET.AmazonSES):** to send emails using AmazonSES.
+- **[Email.Net.Socketlabs](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryChannels/Email.NET.Socketlabs):** to send emails using Socketlabs.
+- **[Email.Net.SendGrid](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryChannels/Email.NET.SendGrid):** to send emails using SendGrid.
+- **[Email.Net.MailKit](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryChannels/Email.NET.MailKit):** to send emails using MailKit.
+- **[Email.Net.Mailgun](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryChannels/Email.NET.Mailgun):** to send emails using Mailgun.
+- **[Email.Net.AmazonSES](https://github.com/YoussefSell/Email.Net/tree/master/src/EmailDeliveryChannels/Email.NET.AmazonSES):** to send emails using AmazonSES.
 
 #### SmtpEmailDeliveryProvider
 SMTP EDP is the default one that you will get when installing Email.Net, you can use it to send email through SMTP you simply need to provide the server info and the credentials, and you are ready to go.
