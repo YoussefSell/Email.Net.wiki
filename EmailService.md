@@ -16,7 +16,7 @@ the options are what tweaks the email service behaviors, for now, there are not 
 
 - **PauseSending:** to pause the sending of emails, if set to true nothing will be sent.
 - **DefaultFrom:** You can set the default Sender email so that you don't have to do it each time on the message, note that if you have specified a Sender email on the message this value will be ignored.
-- **DefaultEmailDeliveryProvider:** specify the default channel that should be used to send the emails, because you can configure multiple channels you should indicate which one you want to use.
+- **DefaultEmailDeliveryProvider:** Specify the default channel that should be used to send the emails, because you can configure multiple channels you should indicate which one you want to use.
 
 so let's see how we can get the email service instance.
 
@@ -56,12 +56,10 @@ starting with `UseOptions()` this method is what is used to supply the email ser
 finally `Create()` will simply create an instance of the `EmailService`.
 
 you only need to create the email service once and reuse it in your app.  
-now we have an instance of the `EmailService` let see what we can do with it.
+now we have an instance of the `EmailService` let's see what we can do with it.
 
 #### Dependency injection:
-to register Email.NET with DI we need to use [**Email.Net.DependencyInjection**](https://www.nuget.org/packages/Email.NET.DependencyInjection/) package, this package contains an extension method on the `IServiceCollection` interface that register the `EmailService` as a Scoped service.
-
-once you have the package downloaded you can register Email.Net like so:
+to register Email.Net with DI all you have to do is call the `AddEmailNet` method on the Services collection like so:
 
 ```csharp
 // add Email.Net configuration
@@ -167,7 +165,7 @@ var message = EmailMessage.Compose()
 // get the channel that will be used for sending the email, this can be any logic that will instantiate an instance of the channel.
 var channel = GetChannelInstance();
 
-// send the message using the given channel instance
+//Send the message using the given channel instance
 var result = emailService.Send(message, channel);
 
 // or
